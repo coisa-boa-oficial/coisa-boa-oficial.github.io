@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coisa Boa Oficial</title>
+<meta name="description" content="Achadinhos da Shopee que valem a pena: casa, cozinha, beleza e presentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrine feminina, calorosa e direta, feita pra celular.
+   IDEA: uma vitrine de loja à noite, com o letreiro rosa aceso.
+   PICTURE: o logo neon no topo e os produtos em fotos grandes.
+   COLOUR and TYPE: bordô #3D0A1A, rosa #FF4FA3, branco; Poppins.
+   LAYOUT: coluna única de até 520px, cartões em 3 colunas, uma categoria por vez. */
+:root{color-scheme:dark;--bg:#3d0a1a;--bg2:#2a0612;--card:#4a1024;--line:#6e2340;--rosa:#ff4fa3;--rosa2:#ff7dbb;--ink:#fff;--sub:#f3c9da}
+*{box-sizing:border-box;min-width:0}
+html{background:#2a0612;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#5a1430 0,var(--bg) 45%,var(--bg2) 100%) no-repeat;min-height:100vh;color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 40px}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--rosa2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.topo{text-align:center}
+.logo{width:132px;height:132px;border-radius:50%;display:block;margin:0 auto 12px;box-shadow:0 0 0 3px var(--rosa),0 0 28px rgba(255,79,163,.55)}
+.topo h1{font-size:21px;font-weight:600;margin:0}
+.topo p{margin:2px 0 12px;color:var(--sub);font-size:14px}
+.redes{display:flex;justify-content:center;gap:10px}
+.redes a{width:44px;height:44px;border-radius:50%;background:var(--rosa);display:grid;place-items:center}
+.redes svg{width:22px;height:22px}
+</style>
+<header class="topo">
+  <img class="logo" src="logo.jpg" alt="Logo Coisa Boa Oficial" width="132" height="132">
+  <h1>@coisa_boa_oficial</h1>
+  <p>Achadinhos da Shopee que valem a pena 🎀</p>
+  <div class="redes">
+    <a href="https://www.instagram.com/coisa_boa_oficial/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
+    </a>
+  </div>
+</header>
+
+<style>
+.banner{margin:22px 0 18px;border-radius:20px;padding:20px 18px;background:linear-gradient(120deg,#c2185b 0,#ff4fa3 60%,#ff7dbb 100%);display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.25)}
+.banner div{flex:1}
+.banner b{display:block;font-size:20px;line-height:1.15}
+.banner b span{font-size:30px}
+.banner button{margin-top:10px;background:#fff;color:#a0124f;border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px;cursor:pointer}
+.banner svg{width:86px;height:86px;flex:none}
+</style>
+<section class="banner" aria-label="Destaque de Natal">
+  <div>
+    <b>🎄 Presentes de Natal até <span>R$&nbsp;50</span></b>
+    <button type="button" data-ir="presentes">Ver presentes ›</button>
+  </div>
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="10" y="26" width="44" height="32" rx="4" fill="#fff" opacity=".95"/>
+    <rect x="6" y="18" width="52" height="12" rx="3" fill="#ffe3f0"/>
+    <rect x="28" y="18" width="8" height="40" fill="#c2185b"/>
+    <path d="M32 18c-6-10-18-8-14-1 2 4 9 3 14 1zm0 0c6-10 18-8 14-1-2 4-9 3-14 1z" fill="#c2185b"/>
+  </svg>
+</section>
+
+<style>
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;width:76px;min-height:76px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 4px;font-size:11.5px;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
+.cat svg{width:24px;height:24px;stroke:var(--rosa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat.on{background:var(--rosa);border-color:var(--rosa)}
+.cat.on svg{stroke:#fff}
+.catwrap{position:relative}
+.seta{position:absolute;top:calc(50% - 5px);transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:var(--rosa);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45);padding:0 0 3px}
+.seta.esq{left:-6px}
+.seta.dir{right:-6px}
+.seta[hidden]{display:none}
+.busca{display:flex;align-items:center;gap:8px;margin:8px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.busca svg{width:18px;height:18px;stroke:var(--sub);fill:none;stroke-width:2;flex:none}
+.busca input{flex:1;background:none;border:0;color:var(--ink);font-size:16px;min-height:46px;outline:none}
+.busca input::placeholder{color:var(--sub);opacity:.8}
+</style>
+<div class="catwrap"><button type="button" class="seta esq" id="setaEsq" aria-label="Voltar categorias" hidden>‹</button><nav class="cats" id="cats" aria-label="Categorias"></nav><button type="button" class="seta dir" id="setaDir" aria-label="Mais categorias">›</button></div>
+<label class="busca">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <input id="q" type="search" placeholder="Procurar um achadinho…" autocomplete="off">
+</label>
+
+<style>
+.secao{margin-top:26px}
+.secao h2{font-size:19px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.secao h2 svg{width:22px;height:22px;stroke:var(--rosa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:1/1;background:linear-gradient(160deg,#ffe3f0,#ffb6d6);display:grid;place-items:center;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 100%;scroll-snap-align:start}
+.pontos{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.pontos i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.pontos i.on{background:#fff}
+.foto svg{width:46%;height:46%;stroke:#c2185b;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.selo{position:absolute;top:5px;left:5px;background:var(--rosa);color:#fff;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:999px}
+.info{padding:7px 6px 8px;display:flex;flex-direction:column;gap:7px;flex:1}
+.info h3{font-size:11.5px;font-weight:500;line-height:1.3;margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:600;font-size:12px;text-decoration:none;white-space:nowrap}
+.duplo{display:grid;grid-template-columns:1fr;gap:5px}
+.duplo .btn{font-size:12px}
+.btn.off{background:transparent;border:1px dashed var(--rosa2);color:var(--sub);font-weight:500;font-size:11px}
+.mais{display:block;margin:14px auto 0;background:none;border:1px solid var(--rosa);color:var(--ink);border-radius:999px;padding:0 20px;min-height:44px;font-weight:500;cursor:pointer}
+.dica{color:var(--sub);text-align:center;font-size:13px;margin:14px 0 0}
+.vazio{color:var(--sub);text-align:center;padding:28px 8px;border:1px dashed var(--line);border-radius:18px}
+</style>
+<main id="lista"></main>
+
+<style>
+.rodape{margin-top:34px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.6}
+.rodape p{margin:4px 0}
+</style>
+<footer class="rodape">
+  <p>🔗 Links de afiliado: você não paga nada a mais por isso 💖</p>
+  <p>Preços e cupons podem mudar. Confira sempre na Shopee antes de comprar.</p>
+</footer>
+</div>
+
+<script>
+{
+/* ===== EDITE AQUI =====
+   Para cada produto: nome, cat (id da categoria), link (link de afiliado),
+   fotos (lista de arquivos na pasta "fotos"; a pessoa desliza para ver as outras) e top:true para aparecer em "Mais vendidos". */
+const PRODUTOS = [
+  {nome:"Kit de ferramentas completo rosa", cat:"presentes", link:"https://s.shopee.com.br/3g5lphFlJ4", fotos:["fotos/kit-rosa-1.jpg","fotos/kit-rosa-2.jpg"], top:true},
+  {nome:"Suporte de copo para carro", cat:"presentes", link:"https://s.shopee.com.br/1CTT3vc5p", fotos:["fotos/suporte-copo-1.jpg","fotos/suporte-copo-2.jpg"], top:true},
+  {nome:"Kit garrafa térmica 500ml com 3 xícaras", cat:"presentes", link:"https://s.shopee.com.br/4B23FiW05r", fotos:["fotos/garrafa-1.jpg","fotos/garrafa-2.jpg","fotos/garrafa-3.jpg","fotos/garrafa-4.jpg"]},
+  {nome:"Rosa eterna de cristal com base Love e caixa de presente", cat:"presentes", link:"https://s.shopee.com.br/5LE0eHlvJ7", fotos:["fotos/rosa-1.jpg","fotos/rosa-2.jpg","fotos/rosa-3.jpg","fotos/rosa-4.jpg"]},
+  {nome:"Rosa na cúpula com luz de LED, vários modelos", cat:"presentes", link:"https://s.shopee.com.br/4LLTTFmeP9", fotos:["fotos/cupula-1.jpg","fotos/cupula-2.jpg","fotos/cupula-3.jpg","fotos/cupula-4.jpg"]},
+  {nome:"Caixa com rosa e colar coração \"eu te amo\" em 100 idiomas", cat:"presentes", link:"https://s.shopee.com.br/LpKhzV4Kv", fotos:["fotos/colar-1.jpg","fotos/colar-2.jpg","fotos/colar-3.jpg"]},
+  {nome:"Bolsa transversal matelassê com pompom, 10 cores", cat:"moda", link:"https://s.shopee.com.br/5AuaT72HLF", fotos:["fotos/bolsa-1.jpg","fotos/bolsa-2.jpg","fotos/bolsa-3.jpg","fotos/bolsa-4.jpg"]},
+  {nome:"Chinelo customizado com glitter e pingente", cat:"moda", link:"https://s.shopee.com.br/3LSwHolEwN", fotos:["fotos/chinelo-1.jpg","fotos/chinelo-2.jpg","fotos/chinelo-3.jpg"]},
+  {nome:"Tênis feminino esportivo, preto ou rosa", cat:"moda", link:"https://s.shopee.com.br/3LSwHzKjFS", fotos:["fotos/tenis-1.jpg","fotos/tenis-2.jpg","fotos/tenis-3.jpg","fotos/tenis-4.jpg"]},
+  {nome:"Óculos de sol oval vintage, 7 cores", cat:"moda", link:"https://s.shopee.com.br/9pgQ5anTCQ", fotos:["fotos/oculos-1.jpg","fotos/oculos-2.jpg","fotos/oculos-3.jpg","fotos/oculos-4.jpg"]},
+  {nome:"Óculos oval vintage, opção com lente escura ou transparente", cat:"moda", link:"https://s.shopee.com.br/9pgQ5fTqqQ", fotos:["fotos/oculos2-1.jpg","fotos/oculos2-2.jpg","fotos/oculos2-3.jpg"]},
+  {nome:"Óculos de sol gatinho retrô, 6 cores", cat:"moda", link:"https://s.shopee.com.br/6L6Y20NS4Z", fotos:["fotos/gatinho-1.jpg","fotos/gatinho-2.jpg","fotos/gatinho-3.jpg","fotos/gatinho-4.jpg"]},
+  {nome:"Chinelo com tira de strass e solado quadrado", cat:"moda", link:"https://s.shopee.com.br/7Afeqy7gSO", fotos:["fotos/rasteira-1.jpg","fotos/rasteira-2.jpg","fotos/rasteira-3.jpg","fotos/rasteira-4.jpg"]},
+  {nome:"Pipoqueira elétrica rosa sem óleo", cat:"cozinha", links:[{rotulo:"110V", url:"https://s.shopee.com.br/5qAGPxDMdQ"},{rotulo:"220V", url:"https://s.shopee.com.br/4fyJ1hpm7c"}], fotos:["fotos/pipoqueira-1.jpg","fotos/pipoqueira-2.jpg"], top:true},
+  {nome:"Body splash Ayra 100ml, fragrância doce", cat:"beleza", link:"https://s.shopee.com.br/5fqqFFn9AF", fotos:["fotos/body-splash-1.jpg","fotos/body-splash-2.jpg"]},
+  {nome:"Multiprocessador com liquidificador, Britânia rosa ou Philco", cat:"cozinha", link:"https://s.shopee.com.br/30q56DhNNz", fotos:["fotos/multi-rosa-1.jpg","fotos/multi-rosa-2.jpg","fotos/multi-rosa-3.jpg","fotos/philco-1.jpg","fotos/philco-2.jpg"]},
+  {nome:"Jogo de panelas antiaderente 10 peças", cat:"cozinha", link:"https://s.shopee.com.br/6q2ngpxrIf", fotos:["fotos/panelas-1.jpg","fotos/panelas-2.jpg","fotos/panelas-3.jpg","fotos/panelas-4.jpg"]},
+  {nome:"Kit cozinha: 5 panelas + potes e jarra", cat:"cozinha", link:"https://s.shopee.com.br/2gDFMofxJd", fotos:["fotos/kitcozinha-1.jpg","fotos/kitcozinha-2.jpg","fotos/kitcozinha-3.jpg","fotos/kitcozinha-4.jpg"]},
+  {nome:"Chaleira elétrica preta", cat:"cozinha", link:"https://s.shopee.com.br/4B23CYeMn6", fotos:["fotos/chaleira-1.jpg","fotos/chaleira-2.jpg"]},
+  {nome:"Kit 12 utensílios de silicone com cabo de madeira", cat:"cozinha", link:"https://s.shopee.com.br/3qPCrwpRwN", fotos:["fotos/utensilios-1.jpg","fotos/utensilios-2.jpg","fotos/utensilios-3.jpg"]},
+  {nome:"Air fryer rosa 4L (110V)", cat:"cozinha", link:"https://s.shopee.com.br/8fURpJWvdW", fotos:["fotos/airfryer-rosa-1.jpg","fotos/airfryer-rosa-2.jpg"]},
+  {nome:"Air fryer fritadeira sem óleo", cat:"cozinha", link:"https://s.shopee.com.br/6VPxDSmRBF", fotos:["fotos/airfryer-1.jpg","fotos/airfryer-2.jpg"]},
+  {nome:"Secador Mondial Grey Rose 2000W (escolha a voltagem)", cat:"beleza", link:"https://s.shopee.com.br/AAJFf3vwaS", fotos:["fotos/secador-1.jpg","fotos/secador-2.jpg","fotos/secador-3.jpg","fotos/secador-4.jpg"]},
+  {nome:"Máscara capilar Ouro Marroquino 500g, Fina Maria", cat:"beleza", link:"https://s.shopee.com.br/LpJxEnJmF", fotos:["fotos/mascara-1.jpg","fotos/mascara-2.jpg","fotos/mascara-3.jpg"]},
+  {nome:"Aparelho de depilar feminino 4 em 1", cat:"beleza", link:"https://s.shopee.com.br/2qWeqralKY", fotos:["fotos/depilador-1.jpg"]},
+  {nome:"Guarda-chuva automático com cabo de mosquetão", cat:"casa", link:"https://s.shopee.com.br/W8k9ZuKam", fotos:["fotos/guarda-1.jpg","fotos/guarda-2.jpg","fotos/guarda-3.jpg","fotos/guarda-4.jpg"]},
+  {nome:"Soquete com sensor de presença E27, bivolt", cat:"casa", link:"https://s.shopee.com.br/1gKhXmt9fY", fotos:["fotos/sensor-1.jpg","fotos/sensor-2.jpg","fotos/sensor-3.jpg","fotos/sensor-4.jpg"]},
+  {nome:"Escova elétrica de limpeza", cat:"limpeza", link:"https://s.shopee.com.br/4fyJ2AR00u", fotos:["fotos/escova-1.jpg","fotos/escova-2.jpg"]},
+  {nome:"Creme dental roxo", cat:"beleza", link:"https://s.shopee.com.br/AUw5z63wLZ", fotos:["fotos/creme-dental-1.jpg"]},
+  {nome:"Perfume Lattafa Yara 100ml", cat:"beleza", link:"https://s.shopee.com.br/70MDpsZEAr", fotos:["fotos/yara-1.jpg","fotos/yara-2.jpg","fotos/yara-3.jpg"]},
+  {nome:"Perfume Egeo Choc ou Choc High", cat:"beleza", link:"https://s.shopee.com.br/2VtoTf6kJH", fotos:["fotos/egeo-1.jpg","fotos/egeo-2.jpg","fotos/egeo-3.jpg"]},
+  {nome:"Perfume Sabah Al Ward 100ml", cat:"beleza", link:"https://s.shopee.com.br/7Kz4EbV8Bp", fotos:["fotos/sabah-1.jpg","fotos/sabah-2.jpg"]},
+  {nome:"Necessaire de maquiagem com espelho LED", cat:"beleza", link:"https://s.shopee.com.br/9AQiODxWIn", fotos:["fotos/estojo-espelho-1.jpg","fotos/estojo-espelho-2.jpg"]},
+  {nome:"iPhone 16", cat:"eletronicos", link:"https://s.shopee.com.br/907J6b86vP", fotos:["fotos/iphone-1.jpg","fotos/iphone-2.jpg","fotos/iphone-3.jpg","fotos/iphone-4.jpg"]},
+  {nome:"iPhone 15", cat:"eletronicos", link:"https://s.shopee.com.br/7pvKqzw7Zi", fotos:["fotos/iphone15-1.jpg","fotos/iphone15-2.jpg","fotos/iphone15-3.jpg","fotos/iphone15-4.jpg"]},
+  {nome:"Fone de ouvido Bluetooth headphone, várias cores", cat:"eletronicos", link:"https://s.shopee.com.br/5VXQrGH7mC", fotos:["fotos/fone-1.jpg","fotos/fone-2.jpg","fotos/fone-3.jpg"]},
+  {nome:"Fone Bluetooth aberto de encaixar na orelha, estojo redondo", cat:"eletronicos", link:"https://s.shopee.com.br/3qPCyd35KH", fotos:["fotos/foneaberto-1.jpg","fotos/foneaberto-2.jpg","fotos/foneaberto-3.jpg"]},
+  {nome:"Headphone Bluetooth Basike, 4 cores", cat:"eletronicos", link:"https://s.shopee.com.br/4VetmieFhU", fotos:["fotos/basike-1.jpg","fotos/basike-2.jpg","fotos/basike-3.jpg","fotos/basike-4.jpg"]},
+  {nome:"Auxiliar de partida com compressor de ar e tela digital", cat:"eletronicos", link:"https://s.shopee.com.br/7fbvZ84nOd", fotos:["fotos/partida-1.jpg","fotos/partida-2.jpg"]},
+  {nome:"Smart TV Semp 32\" Roku TV", cat:"eletronicos", link:"https://s.shopee.com.br/5fqqHKaI7P", fotos:["fotos/tv-semp-1.jpg","fotos/tv-semp-2.jpg","fotos/tv-semp-3.jpg"]}
+];
+
+const ICON = {
+  top:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3 3s1-3 0-7z"/>',
+  presentes:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9c-3-6-8-4-6-1 1 1 4 1 6 1zm0 0c3-6 8-4 6-1-1 1-4 1-6 1z"/>',
+  cozinha:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h2M20 10h2M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/>',
+  beleza:'<rect x="8" y="9" width="8" height="12" rx="2"/><path d="M10 9V6h4v3M11 3h2v3h-2zM16 4l2-1"/>',
+  limpeza:'<path d="M9 3h6l-1 5h-4zM8 8h8l1 13H7zM15 4h3"/>',
+  pets:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+  moda:'<path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  casa:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+  eletronicos:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/>'
+};
+const CATS = [
+  {id:"top", nome:"Mais vendidos"},
+  {id:"presentes", nome:"Presentes"},
+  {id:"cozinha", nome:"Cozinha"},
+  {id:"beleza", nome:"Beleza"},
+  {id:"moda", nome:"Moda"},
+  {id:"casa", nome:"Casa"},
+  {id:"limpeza", nome:"Limpeza"},
+  {id:"pets", nome:"Pets"},
+  {id:"eletronicos", nome:"Eletrônicos"}
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]||ICON.casa}</svg>`;
+const linkOk = l => /^https?:\/\//.test(l || "");
+
+const fotosDe = p => [].concat(p.fotos || p.foto || []).filter(Boolean);
+const card = (p, selo) => {
+  const f = fotosDe(p);
+  const midia = !f.length ? svg(p.cat)
+    : f.length === 1 ? `<img src="${esc(f[0])}" alt="${esc(p.nome)}" loading="lazy">`
+    : `<div class="galeria">${f.map((s,i) => `<img src="${esc(s)}" alt="${esc(p.nome)} – foto ${i+1}" loading="lazy">`).join("")}</div>
+       <div class="pontos">${f.map((_,i) => `<i class="${i?'':'on'}"></i>`).join("")}</div>`;
+  return `
+  <article class="card">
+    <div class="foto">
+      ${midia}
+      ${selo ? '<span class="selo">Mais vendido</span>' : ''}
+    </div>
+    <div class="info">
+      <h3>${esc(p.nome)}</h3>
+      ${(p.links || []).filter(l => linkOk(l.url)).length
+        ? `<div class="duplo">${p.links.filter(l => linkOk(l.url)).map(l =>
+            `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener sponsored nofollow">${esc(l.rotulo)}</a>`).join("")}</div>`
+        : linkOk(p.link)
+        ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored nofollow">Ver oferta</a>`
+        : '<span class="btn off">Link em breve</span>'}
+    </div>
+  </article>`;
+};
+
+const lista = document.getElementById("lista");
+const q = document.getElementById("q");
+const catsEl = document.getElementById("cats");
+
+const temItens = c => PRODUTOS.some(p => c.id === "top" ? p.top : p.cat === c.id);
+let atual = "top";
+catsEl.innerHTML = CATS.filter(temItens).map(c =>
+  `<a class="cat" href="#${c.id}" data-ir="${c.id}">${svg(c.id)}<span>${esc(c.nome)}</span></a>`).join("");
+
+function render(){
+  const termo = q.value.trim().toLowerCase();
+  let html;
+  if (termo) {
+    const itens = PRODUTOS.filter(p => p.nome.toLowerCase().includes(termo));
+    html = itens.length ? `<section class="secao"><h2>Resultados</h2>
+      <div class="grade">${itens.map(p => card(p, p.top)).join("")}</div></section>` : "";
+  } else {
+    const c = CATS.find(x => x.id === atual) || CATS[0];
+    const itens = PRODUTOS.filter(p => c.id === "top" ? p.top : p.cat === c.id);
+    html = `<section class="secao" id="secao">
+      <h2>${svg(c.id)}${esc(c.nome)}</h2>
+      <div class="grade">${itens.map(p => card(p, c.id === "top" || p.top)).join("")}</div>
+      ${c.id === "top" ? '<p class="dica">Toque numa categoria acima para ver mais achadinhos 💖</p>' : '<button type="button" class="mais" data-ir="top">‹ Voltar aos mais vendidos</button>'}
+    </section>`;
+  }
+  for (const a of catsEl.querySelectorAll(".cat")) a.classList.toggle("on", !termo && a.dataset.ir === atual);
+  lista.innerHTML = html || `<p class="vazio">Nenhum achadinho com esse nome ainda. Tente outra palavra 💖</p>`;
+  for (const g of lista.querySelectorAll(".galeria")) {
+    const pts = g.nextElementSibling.children;
+    g.addEventListener("scroll", () => {
+      const i = Math.round(g.scrollLeft / g.clientWidth);
+      [...pts].forEach((p, k) => p.classList.toggle("on", k === i));
+    }, {passive:true});
+  }
+}
+
+function ir(id){
+  atual = id;
+  render();
+  catsEl.scrollIntoView({block:"start"});
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir]");
+  if (!b) return;
+  e.preventDefault();
+  if (q.value){ q.value = ""; render(); }
+  ir(b.dataset.ir);
+});
+q.addEventListener("input", render);
+const sE = document.getElementById("setaEsq"), sD = document.getElementById("setaDir");
+const passo = () => catsEl.clientWidth * 0.7;
+sE.addEventListener("click", e => { e.stopPropagation(); catsEl.scrollBy({left:-passo(), behavior:"smooth"}); });
+sD.addEventListener("click", e => { e.stopPropagation(); catsEl.scrollBy({left:passo(), behavior:"smooth"}); });
+const setas = () => {
+  const max = catsEl.scrollWidth - catsEl.clientWidth;
+  sE.hidden = catsEl.scrollLeft < 4;
+  sD.hidden = catsEl.scrollLeft > max - 4;
+};
+catsEl.addEventListener("scroll", setas, {passive:true});
+addEventListener("resize", setas);
+render();
+setas();
+}
+</script>
+</body>
+</html>

@@ -102,6 +102,8 @@ button,input{font:inherit}
 .cat svg{width:24px;height:24px;stroke:var(--rosa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cat.on{background:var(--rosa);border-color:var(--rosa)}
 .cat.on svg{stroke:#fff}
+.cat .qtd{font-size:.85em;font-weight:600;color:var(--sub);white-space:nowrap}
+.cat.on .qtd{color:#fff;opacity:.85}
 .cat{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s,border-color .22s,background .22s}
 .cat svg{transition:transform .22s}
 @media (hover:hover){
@@ -312,9 +314,11 @@ const catsEl = document.getElementById("cats");
 const MISTURA = [...PRODUTOS];
 for (let i = MISTURA.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [MISTURA[i], MISTURA[j]] = [MISTURA[j], MISTURA[i]]; }
 const temItens = c => c.id === "todos" || PRODUTOS.some(p => c.id === "top" ? p.top : p.cat === c.id);
+const qtd = c => c.id === "todos" ? PRODUTOS.length : PRODUTOS.filter(p => c.id === "top" ? p.top : p.cat === c.id).length;
+const nProdutos = n => `${n} ${n === 1 ? "produto" : "produtos"}`;
 let atual = "todos";
 catsEl.innerHTML = CATS.filter(temItens).map(c =>
-  `<a class="cat" href="#${c.id}" data-ir="${c.id}">${svg(c.id)}<span>${esc(c.nome)}</span></a>`).join("");
+  `<a class="cat" href="#${c.id}" data-ir="${c.id}">${svg(c.id)}<span>${esc(c.nome)} <span class="qtd">${qtd(c)}</span></span></a>`).join("");
 
 function render(){
   const termo = q.value.trim().toLowerCase();
@@ -327,7 +331,7 @@ function render(){
     const c = CATS.find(x => x.id === atual) || CATS[0];
     const itens = c.id === "todos" ? MISTURA : PRODUTOS.filter(p => c.id === "top" ? p.top : p.cat === c.id);
     html = `<section class="secao" id="secao">
-      <h2>${svg(c.id)}${c.id === "todos" ? "Todos os achadinhos" : esc(c.nome)}</h2>
+      <h2>${svg(c.id)}${c.id === "todos" ? `Todos os achadinhos · ${nProdutos(PRODUTOS.length)}` : esc(c.nome)}</h2>
       <div class="grade">${itens.map(p => card(p, c.id === "top" || p.top)).join("")}</div>
       ${c.id === "todos" ? '<p class="dica">Toque numa categoria acima para filtrar 💖</p>' : '<button type="button" class="mais" data-ir="todos">‹ Ver todos os achadinhos</button>'}
     </section>`;

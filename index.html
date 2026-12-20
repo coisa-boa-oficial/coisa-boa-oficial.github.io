@@ -152,6 +152,31 @@ button,input{font:inherit}
 .mais{display:block;margin:14px auto 0;background:none;border:1px solid var(--rosa);color:var(--ink);border-radius:999px;padding:0 20px;min-height:44px;font-weight:500;cursor:pointer}
 .dica{color:var(--sub);text-align:center;font-size:13px;margin:14px 0 0}
 .vazio{color:var(--sub);text-align:center;padding:28px 8px;border:1px dashed var(--line);border-radius:18px}
+/* foto grande (todos os produtos) e preço (só os produtos que têm preço na lista) */
+.foto[data-zoom]{cursor:zoom-in}
+.preco{margin:-2px 0 0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.desc{background:var(--rosa);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:999px;line-height:1.5}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(20,3,10,.88);display:grid;place-items:center;padding:14px}
+.zoom[hidden]{display:none}
+.zcaixa{position:relative;width:min(94vw,560px);max-height:94vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.zfotowrap{position:relative;background:#fff}
+.zfotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1}
+.zfotos::-webkit-scrollbar{display:none}
+.zfotos img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;display:block}
+.zx{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(42,6,18,.8);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.zseta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--rosa);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.zseta.esq{left:10px}.zseta.dir{right:10px}
+.zseta[hidden]{display:none}
+@media (hover:none){.zseta{display:none}}
+.zpontos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.zpontos i{width:7px;height:7px;border-radius:50%;background:rgba(61,10,26,.3)}
+.zpontos i.on{background:var(--rosa)}
+.zinfo{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.zinfo h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.zinfo .preco{font-size:20px;gap:8px}
+.zinfo .desc{font-size:13px;padding:2px 9px}
+.zinfo .quando{margin:-4px 0 0;color:var(--sub);font-size:12.5px}
+.zinfo .btn{min-height:46px;font-size:15px}
 </style>
 <main id="lista"></main>
 
@@ -169,7 +194,9 @@ button,input{font:inherit}
 {
 /* ===== EDITE AQUI =====
    Para cada produto: nome, cat (id da categoria), link (link de afiliado),
-   fotos (lista de arquivos na pasta "fotos"; a pessoa desliza para ver as outras) e top:true para aparecer em "Mais vendidos". */
+   fotos (lista de arquivos na pasta "fotos"; a pessoa desliza para ver as outras) e top:true para aparecer em "Mais vendidos".
+   Opcional (produtos que vêm da API, colocados pelo Studio): preco (número), desconto (% inteiro) e data ("aaaa-mm-dd", o dia do preço).
+   Só esses mostram o preço no card e na foto grande. */
 const PRODUTOS = [
   {nome:"Comedouro e Bebedouro Automático Pet", cat:"pets", link:"https://s.shopee.com.br/LpTFi32fI", fotos:["fotos/comedouro-e-bebedouro-automatico-1.jpg","fotos/comedouro-e-bebedouro-automatico-2.jpg","fotos/comedouro-e-bebedouro-automatico-3.jpg","fotos/comedouro-e-bebedouro-automatico-4.jpg"]},
   {nome:"Panettone Lindt Gotas de Chocolate 400g", cat:"presentes", link:"https://s.shopee.com.br/1W1XVlW0Zj", fotos:["fotos/panettone-lindt-gotas-de-1.jpg"]},
@@ -289,26 +316,34 @@ const svg = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]||ICON.
 const linkOk = l => /^https?:\/\//.test(l || "");
 
 const fotosDe = p => [].concat(p.fotos || p.foto || []).filter(Boolean);
+// preço: só produtos com preco na lista (os da API). Selo de desconto ao lado, sem preço riscado.
+const temPreco = p => typeof p.preco === "number" && p.preco > 0;
+const reais = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const precoHtml = p => !temPreco(p) ? "" :
+  `<p class="preco">${reais(p.preco)}${p.desconto > 0 ? ` <span class="desc">-${Math.round(p.desconto)}%</span>` : ""}</p>`;
+const dataBR = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d.split("-").reverse().join("/") : "";
+const botoes = (p, texto) => (p.links || []).filter(l => linkOk(l.url)).length
+  ? `<div class="duplo">${p.links.filter(l => linkOk(l.url)).map(l =>
+      `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener sponsored nofollow">${esc(l.rotulo)}</a>`).join("")}</div>`
+  : linkOk(p.link)
+  ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored nofollow">${texto}</a>`
+  : '<span class="btn off">Link em breve</span>';
 const card = (p, selo) => {
-  const f = fotosDe(p);
+  const f = fotosDe(p), n = PRODUTOS.indexOf(p);
   const midia = !f.length ? svg(p.cat)
     : f.length === 1 ? `<img src="${esc(f[0])}" alt="${esc(p.nome)}" loading="lazy">`
     : `<div class="galeria">${f.map((s,i) => `<img src="${esc(s)}" alt="${esc(p.nome)} – foto ${i+1}" loading="lazy">`).join("")}</div>
        <div class="pontos">${f.map((_,i) => `<i class="${i?'':'on'}"></i>`).join("")}</div>`;
   return `
   <article class="card">
-    <div class="foto">
+    <div class="foto"${f.length ? ` data-zoom="${n}" role="button" tabindex="0" aria-label="Ver foto grande: ${esc(p.nome)}"` : ''}>
       ${midia}
       ${selo ? '<span class="selo">Mais vendido</span>' : ''}
     </div>
     <div class="info">
       <h3>${esc(p.nome)}</h3>
-      ${(p.links || []).filter(l => linkOk(l.url)).length
-        ? `<div class="duplo">${p.links.filter(l => linkOk(l.url)).map(l =>
-            `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener sponsored nofollow">${esc(l.rotulo)}</a>`).join("")}</div>`
-        : linkOk(p.link)
-        ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored nofollow">Ver oferta</a>`
-        : '<span class="btn off">Link em breve</span>'}
+      ${precoHtml(p)}
+      ${botoes(p, "Ver oferta")}
     </div>
   </article>`;
 };
@@ -378,6 +413,76 @@ const setas = () => {
 };
 catsEl.addEventListener("scroll", setas, {passive:true});
 addEventListener("resize", setas);
+
+/* ===== foto grande: clicar na foto do card abre; fecha no X, clicando fora ou com Esc ===== */
+const zoom = document.createElement("div");
+zoom.className = "zoom"; zoom.hidden = true;
+zoom.setAttribute("role", "dialog"); zoom.setAttribute("aria-modal", "true"); zoom.setAttribute("aria-label", "Foto do produto");
+document.body.appendChild(zoom);
+let zVoltar = null;
+const zIndice = () => { const g = zoom.querySelector(".zfotos"); return g ? Math.round(g.scrollLeft / g.clientWidth) : 0; };
+function zAtualizar() {
+  const g = zoom.querySelector(".zfotos"); if (!g) return;
+  const i = zIndice(), total = g.children.length;
+  zoom.querySelectorAll(".zpontos i").forEach((p, k) => p.classList.toggle("on", k === i));
+  const e = zoom.querySelector(".zseta.esq"), d = zoom.querySelector(".zseta.dir");
+  if (e) e.hidden = i <= 0;
+  if (d) d.hidden = i >= total - 1;
+}
+function zIr(i) { const g = zoom.querySelector(".zfotos"); if (g) g.scrollTo({left: i * g.clientWidth, behavior: "smooth"}); }
+function zAbrir(n, inicio) {
+  const p = PRODUTOS[n]; if (!p) return;
+  const f = fotosDe(p); if (!f.length) return;
+  zVoltar = document.activeElement;
+  zoom.innerHTML = `<div class="zcaixa">
+    <div class="zfotowrap">
+      <button type="button" class="zx" aria-label="Fechar">✕</button>
+      <div class="zfotos">${f.map((s, i) => `<img src="${esc(s)}" alt="${esc(p.nome)} – foto ${i + 1}">`).join("")}</div>
+      ${f.length > 1 ? `<button type="button" class="zseta esq" aria-label="Foto anterior">‹</button><button type="button" class="zseta dir" aria-label="Próxima foto">›</button>
+        <div class="zpontos">${f.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
+    </div>
+    ${temPreco(p) ? `<div class="zinfo">
+      <h3>${esc(p.nome)}</h3>
+      ${precoHtml(p)}
+      ${dataBR(p.data) ? `<p class="quando">Preço de ${dataBR(p.data)}, pode mudar</p>` : ""}
+      ${botoes(p, "Comprar na Shopee")}
+    </div>` : ""}
+  </div>`;
+  zoom.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const g = zoom.querySelector(".zfotos");
+  g.addEventListener("scroll", zAtualizar, {passive:true});
+  g.scrollLeft = (inicio || 0) * g.clientWidth;
+  zAtualizar();
+  zoom.querySelector(".zx").focus({preventScroll:true});
+}
+function zFechar() {
+  if (zoom.hidden) return;
+  zoom.hidden = true; zoom.innerHTML = "";
+  document.documentElement.style.overflow = "";
+  if (zVoltar && zVoltar.focus) zVoltar.focus({preventScroll:true});
+}
+lista.addEventListener("click", e => {
+  const f = e.target.closest("[data-zoom]"); if (!f) return;
+  const gal = f.querySelector(".galeria"); // abre na foto que estava aparecendo no card
+  zAbrir(+f.dataset.zoom, gal ? Math.round(gal.scrollLeft / gal.clientWidth) : 0);
+});
+lista.addEventListener("keydown", e => {
+  const f = e.target.closest("[data-zoom]");
+  if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); zAbrir(+f.dataset.zoom, 0); }
+});
+zoom.addEventListener("click", e => {
+  if (e.target === zoom || e.target.closest(".zx")) return zFechar();
+  if (e.target.closest(".zseta.esq")) return zIr(zIndice() - 1);
+  if (e.target.closest(".zseta.dir")) return zIr(zIndice() + 1);
+});
+document.addEventListener("keydown", e => {
+  if (zoom.hidden) return;
+  if (e.key === "Escape") zFechar();
+  else if (e.key === "ArrowLeft") zIr(zIndice() - 1);
+  else if (e.key === "ArrowRight") zIr(zIndice() + 1);
+});
+
 render();
 setas();
 addEventListener("load", setas);
